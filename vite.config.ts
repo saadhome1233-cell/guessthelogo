@@ -5,30 +5,14 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: './',
+    base: '/',
     build: {
+      outDir: 'dist',
       cssCodeSplit: false,
-      rollupOptions: {
-        output: {
-          format: 'iife',
-          name: 'app',
-          inlineDynamicImports: true,
-          entryFileNames: 'assets/[name].[hash].js',
-          chunkFileNames: 'assets/[name].[hash].js',
-          assetFileNames: 'assets/[name].[hash][extname]',
-        },
-      },
     },
     plugins: [
       react(),
       tailwindcss(),
-      {
-        name: 'remove-module-attrs',
-        apply: 'build',
-        transformIndexHtml(html) {
-          return html.replace(/\s*type="module"\s*/g, ' ').replace(/\s*crossorigin\s*/g, ' ');
-        },
-      },
     ],
     resolve: {
       alias: {
