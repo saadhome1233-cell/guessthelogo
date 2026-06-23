@@ -1,0 +1,6 @@
+{
+  "name": "Guess The Logo",
+  "description": "Guess famous brand logos in this highly polished browser trivia game with achievements, power-ups, and three game modes! Features Classic, Time Attack, and Survival modes with CrazyGames SDK integration including cloud saves, user accounts, and video ads.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
