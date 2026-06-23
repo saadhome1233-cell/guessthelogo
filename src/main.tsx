@@ -4,35 +4,20 @@ import App from './App.tsx';
 import './index.css';
 import { initCrazyGamesSDK, loadingStart, loadingStop } from './utils/crazygames';
 
-const rootEl = document.getElementById('root')!;
-const root = createRoot(rootEl);
+const root = createRoot(document.getElementById('root')!);
 
-// Always render the app — even if something goes wrong with SDK init
-function renderApp() {
-  root.render(
-    <StrictMode>
-      <App />
-    </StrictMode>,
-  );
-}
+// Render the app immediately — no waiting for SDK
+root.render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
 
+// Initialize CrazyGames SDK in the background (only relevant on CrazyGames portal)
 loadingStart();
-
-async function bootstrap() {
-  try {
-    await Promise.race([
-      initCrazyGamesSDK(),
-      new Promise<void>(resolve => setTimeout(resolve, 3000)),
-    ]);
-  } catch {
-    // SDK not available (e.g. Vercel, non-CrazyGames env) — proceed anyway
-  } finally {
-    loadingStop();
-    renderApp();
-  }
-}
-
-bootstrap().catch(() => {
-  // Last-resort fallback: always render the app
-  renderApp();
-});
+Promise.race([
+  initCrazyGamesSDK(),
+  new Promise<void>(resolve => setTimeout(resolve, 3000)),
+])
+  .catch(() => {})
+  .finally(() => loadingStop());
